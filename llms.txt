@@ -1,0 +1,20 @@
+# cardos-ai
+
+> AI-agent instructions and skills for working with the CardOS virtual-card API (https://cardos.dev). Drop-in files that make any AI coding assistant (Cursor, Claude Code, Codex, Windsurf) integrate CardOS correctly and safely.
+
+## Contents
+- AGENTS.md — universal agent guide (auth, SDK, idempotency, webhooks, safety rules, common flows).
+- skills/cardos/ — a Claude Code skill (SKILL.md + REFERENCE.md) for issuing/managing cards.
+- .cursor/rules/cardos.mdc — Cursor rule.
+- CLAUDE.md — Claude Code project memory.
+- .windsurfrules — Windsurf rules.
+
+## Key facts
+- Base URL https://cardos.dev/api/v1 ; Bearer auth ; cms_sk_test_ = sandbox.
+- Prefer the `cardos` npm SDK (TS) or the cardos-mcp server (AI clients).
+- Money ops idempotent; never expose raw card data (hosted reveal/session links); verify webhook HMAC on the raw body.
+
+## Links
+- SDK: https://github.com/CMSCardOS/cardos-sdk
+- MCP: https://github.com/CMSCardOS/cardos-mcp
+- Docs: https://cardos.dev/docs · Reference: https://cardos.dev/reference

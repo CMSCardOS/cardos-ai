@@ -1,0 +1,17 @@
+---
+description: How to integrate and operate the CardOS virtual-card API safely (SDK, auth, idempotency, webhooks, no raw card data).
+globs:
+alwaysApply: false
+---
+
+When working with CardOS (virtual card issuing, https://cardos.dev):
+
+- **Use the `cardos` npm SDK** for TypeScript/JS — don't hand-roll an HTTP client. `import { CardOS } from 'cardos'`.
+- **Auth:** `Authorization: Bearer <CARDOS_API_KEY>`. `cms_sk_test_…` = sandbox (no real money), `cms_sk_live_…` = live. Default to sandbox; confirm before any live money action.
+- **Never** put the API key in client-side code or commits — server-side env only.
+- **Money operations are idempotent** (`cards.issue`, `deposits.create` carry an Idempotency-Key). Never retry a money call without it.
+- **Never log or display full card numbers.** Use `cards.reveal(id)` / `cards.session(id)` hosted links to show details to the end user; don't fetch/store raw PAN/CVV.
+- **Verify webhooks** with `verifyWebhookSignature(secret, header, rawBody)` from the SDK, using the RAW body.
+- Amounts are integer minor units / decimal strings — never floats.
+
+Full guide: see AGENTS.md. Reference: https://cardos.dev/reference

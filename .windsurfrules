@@ -1,0 +1,9 @@
+# CardOS rules (Windsurf)
+Integrating CardOS virtual-card API (https://cardos.dev):
+- Use the `cardos` npm SDK for TS/JS; don't hand-roll HTTP.
+- API key server-side only; cms_sk_test_ = sandbox; default to sandbox, confirm before live money actions.
+- Money ops (cards.issue, deposits.create) are idempotent — never retry without the Idempotency-Key.
+- Never display/log full card numbers — use cards.reveal()/cards.session() hosted links.
+- Verify webhooks with verifyWebhookSignature(secret, header, rawBody) on the RAW body.
+- Amounts are integer minor units / decimal strings — never floats.
+Guide: AGENTS.md · Reference: https://cardos.dev/reference
